@@ -1,0 +1,36 @@
+[project]
+name = "eye-tracking-case-study"
+version = "0.1.0"
+description = "Case Study 1: age and time-of-viewing effects on fixation duration (NEMO 2023 eye-tracking)"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "statsmodels",
+    "seaborn",
+    "matplotlib",
+]
+
+[project.scripts]
+et-cs1 = "eye_tracking.analysis:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eye_tracking"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
